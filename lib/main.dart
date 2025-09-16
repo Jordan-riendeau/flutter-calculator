@@ -36,7 +36,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     '4', '5', '6', '×',
     '1', '2', '3', '-',
     '0', '.', '=', '+',
-    'C'
+    'C', 'x²'
   ];
 
   void _onButtonTap(String value) {
@@ -46,6 +46,8 @@ class _CalculatorPageState extends State<CalculatorPage> {
         _output = '';
       } else if (value == '=') {
         _calculate();
+      } else if (value == 'x²') {
+        _square();
       } else {
         if (_output.isNotEmpty) {
           _input = '';
@@ -60,6 +62,16 @@ class _CalculatorPageState extends State<CalculatorPage> {
     String exp = _input.replaceAll('×', '*').replaceAll('÷', '/');
     try {
       final result = _eval(exp);
+      _output = result.toString();
+    } catch (e) {
+      _output = 'Error';
+    }
+  }
+
+  void _square() {
+    try {
+      final num = double.parse(_input);
+      final result = num * num;
       _output = result.toString();
     } catch (e) {
       _output = 'Error';
